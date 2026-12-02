@@ -22,7 +22,28 @@ public class ChartEntries
                     total += item.Value;
                 }
             }
-            entries[i] = MakeEntry(labels[i], total, "time");
+            entries[i] = MakeEntry(labels[i], total, " s");
+        }
+        return entries;
+    }
+
+    public static ChartEntry[] PerExercise(int exerciseId, string type, List<Chart.ExerciseStatsRepository> data)
+    {
+        ChartEntry[] entries = new ChartEntry[data.Count];
+
+        for (int i = 0; i < data.Count; i++)
+        {
+            if (data[i].ExerciseId == exerciseId)
+            {
+                if (type == "best")
+                {
+                    entries[i] = MakeEntry(data[i].Date.ToString(), data[i].Weight, "");
+                }
+                else if (type == "onerm")
+                {
+                    entries[i] = MakeEntry(data[i].Date.ToString(), data[i].OneRM, "");
+                }
+            }
         }
         return entries;
     }
@@ -59,23 +80,16 @@ public class ChartEntries
                 label = "week " + weeksAgo;
             }
 
-            entries[i] = MakeEntry(label, totals[i], "weight");
+            entries[i] = MakeEntry(label, totals[i], " kg");
         }
 
         return entries;
     }
 
-    public static ChartEntry MakeEntry(string label, int value, string type) => new(value)
+    public static ChartEntry MakeEntry(string label, int value, string ender) => new(value)
     {
         Label = label,
-        if (type == "weight")
-        {
-            ValueLabel = Convert.ToString(value) + " kg"
-        },
-        else if (type == "time")
-        {
-            ValueLabel = Convert.ToString(value) + " s"
-        },
+        ValueLabel = Convert.ToString(value) + ender,
         Color = SKColor.Parse("#000000")
     };
 }

@@ -1,4 +1,5 @@
-﻿using MAUI_GymApp.Rider.Database.Objects;
+﻿using Android.Hardware.Lights;
+using MAUI_GymApp.Rider.Database.Objects;
 
 namespace MAUI_GymApp;
 
@@ -18,7 +19,7 @@ public class UIControls
                     Children =
                     {
                         UIElements.MakeLabel(Exercise.GetExerciseById(routineExercisesObject.ExerciseId).Name, 22, Colors.Black, LayoutOptions.Center),
-                        UIElements.MakeButton(Equipment.GetEquipmentById(routineExercisesObject.EquipmentId).Name[0].ToString(), Colors.White, Colors.Black, Colors.Black, 5, 2, 22, 5)
+                        UIElements.MakeButton(Equipment.GetEquipmentById(routineExercisesObject.EquipmentId).Name.ToString(), Colors.White, Colors.Black, Colors.Black, 5, 6, 14, 5)
                     }
                 },
                 UIElements.MakeLine(),
@@ -26,11 +27,20 @@ public class UIControls
         };
 
         List<SetParser> setList = new();
-        
+
+        workoutLayout.Children.Add(new HorizontalStackLayout()
+        {
+            Spacing = 8,
+            Children =
+                {
+                    UIElements.MakeLabel("weight", 8), UIElements.MakeLabel("reps", 8)
+                }
+        });
+
         for (int i = 1; i <= routineExercisesObject.Sets; i++)
         {
-            Entry reps = UIElements.MakeIntBox("_", Colors.Gray, Colors.Black, 12, 50, LayoutOptions.End);
             Entry weight = UIElements.MakeIntBox("_", Colors.Gray, Colors.Black, 12, 50, LayoutOptions.End);
+            Entry reps = UIElements.MakeIntBox("_", Colors.Gray, Colors.Black, 12, 50, LayoutOptions.End);
             CheckBox checkBox = new CheckBox();
 
             checkBox.BindingContext = routineExercisesObject;
@@ -41,6 +51,7 @@ public class UIControls
                 Spacing = 8,
                 Children =
                 {
+                    UIElements.MakeButton(i.ToString(), Colors.White, Colors.Black, Colors.Black, 5, 6, 10, 5), 
                     weight, reps, checkBox
                 }
             });

@@ -35,7 +35,7 @@ public class Chart
 
     public static List<ExerciseStatsRepository> GetExerciseStats(int exerciseId)
     {
-        string sql = "";
+        string sql = "???";
 
         return GeneralQueries.GetMultiple(sql, reader => new ExerciseStatsRepository()
         {

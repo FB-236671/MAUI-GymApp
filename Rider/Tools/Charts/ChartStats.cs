@@ -43,14 +43,20 @@ public static class ChartStats
             })
     };
 
-    public static List<View> ExerciseInfo(int userId) => new()
+    public static List<View> ExerciseInfo(int userId, int exerciseId) => new()
     {
         new ChartCard(
             new ChartDefinition
             {
-                Title = "Exercise Stats",
+                Title = "Best Weight Graph",
                 Type = ChartType.Line,
-                GetEntries = () => 
+                GetEntries = () => ChartEntries.PerExercise(exerciseId, "best", Chart.GetExerciseStats(exerciseId))
+            },
+            new ChartDefinition
+            {
+                Title = "1 Rep Max Graph",
+                Type = ChartType.Line,
+                GetEntries = () => ChartEntries.PerExercise(exerciseId, "onerm", Chart.GetExerciseStats(exerciseId))
             })
     };
 }

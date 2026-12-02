@@ -1,4 +1,5 @@
 using MAUI_GymApp.Rider.Database.Objects;
+using MAUI_GymApp.Rider.Pages;
 
 namespace MAUI_GymApp.Views;
 
@@ -12,6 +13,7 @@ public class StatsTab : ContentView
         Button editButton = UIElements.MakeButton("Edit", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, 4);
         Button logoutButton = UIElements.MakeButton("Logout", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, 4);
         Button deleteButton = UIElements.MakeButton("Delete", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, 4);
+        Button historyButton = UIElements.MakeButton("History", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, 4);
         _user = user;
 
         _layout = new VerticalStackLayout()
@@ -25,7 +27,7 @@ public class StatsTab : ContentView
                 new HorizontalStackLayout()
                 {
                     Spacing = 12,
-                    Children = { editButton, logoutButton, deleteButton }
+                    Children = { editButton, logoutButton, deleteButton, historyButton }
                 },
                 new HorizontalStackLayout()
                 {
@@ -48,6 +50,7 @@ public class StatsTab : ContentView
         editButton.Clicked += OnEditButtonClick;
         logoutButton.Clicked += OnLogoutButtonClick;
         deleteButton.Clicked += OnDeleteButtonClick;
+        historyButton.Clicked += OnHistoryButtonClick;
         Content = new ScrollView { Content = _layout };
     }
 
@@ -69,5 +72,10 @@ public class StatsTab : ContentView
         
         User.DeleteUser(_user.UserId);
         GeneralControls.GoToLogin();
+    }
+
+    private async void OnHistoryButtonClick(object? sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new HistoryPage(_user));
     }
 }

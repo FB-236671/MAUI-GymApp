@@ -1,4 +1,5 @@
 ﻿using MAUI_GymApp.Rider.Database.Objects;
+using Microcharts;
 
 namespace MAUI_GymApp;
 
@@ -13,5 +14,12 @@ public class ExerciseStatsPage : ContentPage
             Spacing = 16,
             Children = { UIElements.MakeLabel(exercise.Name + " Statistics", 30), UIElements.MakeLine() }
         };
+
+        foreach (View chart in ChartStats.ExerciseInfo(user.UserId, exercise.ExerciseId))
+        {
+            _layout.Children.Add(chart);
+        }
+
+        Content = new ScrollView { Content = _layout };
     }
 }

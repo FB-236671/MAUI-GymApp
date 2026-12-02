@@ -1,10 +1,10 @@
 ﻿using MAUI_GymApp.Rider.Database.Objects;
 
-namespace MAUI_GymApp.Views;
+namespace MAUI_GymApp.Rider.Pages;
 
-public class WorkoutTab : ContentView
+public class HistoryPage : ContentView
 {
-    public WorkoutTab(UserRepository user)
+    public HistoryPage(UserRepository user)
     {
         List<WorkoutRepository> workoutList = Workout.GetWorkoutsSince(user.UserId, 0);
 

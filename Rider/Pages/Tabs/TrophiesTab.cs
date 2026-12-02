@@ -19,10 +19,10 @@ public class TrophiesTab : ContentView
 
         foreach (RecordRepository record in recordList)
         {
-            if (Trophy.GetTrophyByExercise(record.ExerciseId) == null)
-            {
-                continue;
-            }
+            //if (Trophy.GetTrophyByExercise(record.ExerciseId) == null)
+            //{
+            //    continue;
+            //}
             TrophyRepository trophies = Trophy.GetTrophyByExercise(record.ExerciseId);
             string trophySource;
             int lift = Calculator.GeneralStrength(user, record.OneRM);
@@ -79,7 +79,7 @@ public class TrophiesTab : ContentView
         return header;
     }
 
-    private View BuildTrophyCard(RecordRepository record, string trophySource)
+    private View BuildTrophyCard(RecordRepository? record, string trophySource)
     {
         Button infoButton = UIElements.MakeButton("⋮", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, new Thickness(8));
 
@@ -99,6 +99,6 @@ public class TrophiesTab : ContentView
 
     private async void OnInfoClicked(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(new ExerciseInfoPage(_user));
+        await Navigation.PushAsync(new ExerciseStatsPage(_user));
     }
 }
