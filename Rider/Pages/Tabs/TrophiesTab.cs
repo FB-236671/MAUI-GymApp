@@ -61,7 +61,8 @@ public class TrophiesTab : ContentView
             new ColumnDefinition { Width = new GridLength(48) },
             new ColumnDefinition { Width = GridLength.Star },
             new ColumnDefinition { Width = new GridLength(60) },
-            new ColumnDefinition { Width = new GridLength(60) }
+            new ColumnDefinition { Width = new GridLength(60) },
+            new ColumnDefinition { Width = GridLength.Auto }
         },
         ColumnSpacing = 12,
         Padding = new Thickness(16, 12)
@@ -99,6 +100,7 @@ public class TrophiesTab : ContentView
 
     private async void OnInfoClicked(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(new ExerciseStatsPage(_user));
+        int exerciseId = (int)((Button)sender!).CommandParameter;
+        await Navigation.PushAsync(new ExerciseStatsPage(_user, Exercise.GetExerciseById(exerciseId)));
     }
 }

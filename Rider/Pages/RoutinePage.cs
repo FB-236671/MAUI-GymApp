@@ -42,12 +42,6 @@ public class RoutinePage : ContentPage
         Content = new ScrollView { Content = _layout };
     }
 
-    public async void onRemoveRoutineCard(object? sender, EventArgs e)
-    {
-        _layout.Children.RemoveAt();
-        // Where the name of the buildroutinecard is the same 
-    }
-
     private async void OnPickerSelectedIndexChanged(object? sender, EventArgs e)
     {
         Picker picker = (Picker)sender!;

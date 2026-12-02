@@ -2,7 +2,7 @@
 
 namespace MAUI_GymApp.Rider.Pages;
 
-public class HistoryPage : ContentView
+public class HistoryPage : ContentPage
 {
     public HistoryPage(UserRepository user)
     {

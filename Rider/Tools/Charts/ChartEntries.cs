@@ -27,22 +27,21 @@ public class ChartEntries
         return entries;
     }
 
-    public static ChartEntry[] PerExercise(int exerciseId, string type, List<Chart.ExerciseStatsRepository> data)
+    public static ChartEntry[] PerExercise(string type, List<Chart.ExerciseStatsRepository> data)
     {
         ChartEntry[] entries = new ChartEntry[data.Count];
 
         for (int i = 0; i < data.Count; i++)
         {
-            if (data[i].ExerciseId == exerciseId)
+            string label = DateTimeOffset.FromUnixTimeSeconds(data[i].Date).LocalDateTime.ToString("dd MMM");
+
+            if (type == "best")
             {
-                if (type == "best")
-                {
-                    entries[i] = MakeEntry(data[i].Date.ToString(), data[i].Weight, "");
-                }
-                else if (type == "onerm")
-                {
-                    entries[i] = MakeEntry(data[i].Date.ToString(), data[i].OneRM, "");
-                }
+                entries[i] = MakeEntry(label, data[i].Weight, " kg");
+            }
+            else
+            {
+                entries[i] = MakeEntry(label, data[i].OneRM, " kg");
             }
         }
         return entries;
@@ -86,10 +85,10 @@ public class ChartEntries
         return entries;
     }
 
-    public static ChartEntry MakeEntry(string label, int value, string ender) => new(value)
+    public static ChartEntry MakeEntry(string label, double value, string ender) => new((float)value)
     {
         Label = label,
-        ValueLabel = Convert.ToString(value) + ender,
+        ValueLabel = value.ToString("0.##") + ender,
         Color = SKColor.Parse("#000000")
     };
 }

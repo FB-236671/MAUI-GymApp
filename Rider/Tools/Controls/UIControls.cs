@@ -1,5 +1,4 @@
-﻿using Android.Hardware.Lights;
-using MAUI_GymApp.Rider.Database.Objects;
+﻿using MAUI_GymApp.Rider.Database.Objects;
 
 namespace MAUI_GymApp;
 
@@ -77,9 +76,6 @@ public class UIControls
         Picker equipmentPicker = UIElements.MakeSelector("Equipment", Equipment.EquipmentNameList(), Colors.White, 16);
         Button removeButton = UIElements.MakeButton("🗑", Colors.Black, Colors.White, Colors.White, 2, 6, 18, 48, 48, 0);
 
-        removeButton.CommandParameter = name;
-        removeButton.Clicked += onRemoveRoutineCard;
-
         VerticalStackLayout workoutLayout = new VerticalStackLayout()
         {
             Padding = new Thickness(20, 14),
@@ -109,6 +105,17 @@ public class UIControls
         routineData.EquipmentPicker = equipmentPicker;
         routineExerciseList.Add(routineData);
 
-        return UIElements.MakeCard(Colors.LightGray, workoutLayout);
+        View card = UIElements.MakeCard(Colors.LightGray, workoutLayout);
+
+        removeButton.Clicked += (sender, e) =>
+        {
+            if (card.Parent is Layout parent)
+            {
+                parent.Children.Remove(card);
+            }
+            routineExerciseList.Remove(routineData);
+        };
+
+        return card;
     }
 }

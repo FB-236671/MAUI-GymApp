@@ -50,13 +50,13 @@ public static class ChartStats
             {
                 Title = "Best Weight Graph",
                 Type = ChartType.Line,
-                GetEntries = () => ChartEntries.PerExercise(exerciseId, "best", Chart.GetExerciseStats(exerciseId))
+                GetEntries = () => ChartEntries.PerExercise("best", Chart.GetExerciseStats(userId, exerciseId))
             },
             new ChartDefinition
             {
                 Title = "1 Rep Max Graph",
                 Type = ChartType.Line,
-                GetEntries = () => ChartEntries.PerExercise(exerciseId, "onerm", Chart.GetExerciseStats(exerciseId))
+                GetEntries = () => ChartEntries.PerExercise("onerm", Chart.GetExerciseStats(userId, exerciseId))
             })
     };
 }
