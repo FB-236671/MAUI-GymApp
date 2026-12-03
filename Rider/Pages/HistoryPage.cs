@@ -6,6 +6,7 @@ public class HistoryPage : ContentPage
 {
     public HistoryPage(UserRepository user)
     {
+        Background = Colors.White;
         List<WorkoutRepository> workoutList = Workout.GetWorkoutsSince(user.UserId, 0);
 
         VerticalStackLayout layout = new VerticalStackLayout

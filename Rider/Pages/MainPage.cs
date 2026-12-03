@@ -29,7 +29,6 @@ public class MainPage : ContentPage
             {
                 new ColumnDefinition { Width = GridLength.Star },
                 new ColumnDefinition { Width = GridLength.Star },
-                new ColumnDefinition { Width = GridLength.Star },
                 new ColumnDefinition { Width = GridLength.Star }
             },
             HeightRequest = 72,
@@ -62,7 +61,7 @@ public class MainPage : ContentPage
 
         Content = root;
 
-        Show(1, new RoutineTab(User));
+        Show(0, new RoutineTab(User));
     }
 
     private void Show(int index, View view)

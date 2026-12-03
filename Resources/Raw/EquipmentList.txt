@@ -1,7 +1,6 @@
 ﻿Dumbbell,2
 Plate, 1
 Barbell,1
-No Pulley,1
-One Pulley,0.5
-Two Pulley,0.25
+Cable,1
+Dual Cable,0.5
 Smithing Machine,0.75

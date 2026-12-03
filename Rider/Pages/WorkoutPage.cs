@@ -177,7 +177,7 @@ public class WorkoutPage : ContentPage
             await DisplayAlert("Input Error", setsError, "Close"); return;
         }
 
-        string? rest = await DisplayActionSheet("Rest", "Back", null, GeneralControls.GetRestList().ToArray());
+        string? rest = await DisplayActionSheet("Rest", "Back", null, Rest.RestNameList().ToArray());
         if (rest is null || rest == "Back") return;
 
         string? chosenEquipment = await DisplayActionSheet("Equipment", "Back", null, Equipment.EquipmentNameList().ToArray());

@@ -44,7 +44,6 @@ public class Equipment
         );
     }
     
-    
     public static List<string> EquipmentNameList()
     {
         List<string> equipmentList = new List<string>();

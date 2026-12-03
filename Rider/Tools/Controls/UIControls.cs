@@ -32,7 +32,7 @@ public class UIControls
             Spacing = 8,
             Children =
                 {
-                    UIElements.MakeLabel("weight", 8), UIElements.MakeLabel("reps", 8)
+                    UIElements.MakeLabel("    weight", 8), UIElements.MakeLabel(" reps", 8)
                 }
         });
 
@@ -72,9 +72,9 @@ public class UIControls
     public static View BuildRoutineCard(string name, List<RoutineDataRepository> routineExerciseList)
     {
         Entry setEntry = UIElements.MakeIntBox("Sets", Colors.White, Colors.Black, 16, 50, LayoutOptions.End);
-        Picker restPicker = UIElements.MakeSelector("Rest", GeneralControls.GetRestList(), Colors.White, 16);
+        Picker restPicker = UIElements.MakeSelector("Rest", Rest.RestNameList(), Colors.White, 16);
         Picker equipmentPicker = UIElements.MakeSelector("Equipment", Equipment.EquipmentNameList(), Colors.White, 16);
-        Button removeButton = UIElements.MakeButton("🗑", Colors.Black, Colors.White, Colors.White, 2, 6, 18, 48, 48, 0);
+        Button removeButton = UIElements.MakeButton("🗑", Colors.Black, Colors.White, Colors.White, 2, 6, 18, 40, 40, 0);
 
         VerticalStackLayout workoutLayout = new VerticalStackLayout()
         {
@@ -82,8 +82,16 @@ public class UIControls
             Spacing = 12,
             Children =
             {
-                UIElements.MakeLabel(name, 22, Colors.Black, LayoutOptions.Center),
-                removeButton,
+                new HorizontalStackLayout()
+                {
+                    Padding = new Thickness(20, 14),
+                    Spacing = 20,
+                    Children =
+                    {
+                        UIElements.MakeLabel(name, 22, Colors.Black, LayoutOptions.Center),
+                        removeButton
+                    }
+                },
                 new HorizontalStackLayout()
                 {
                     Padding = new Thickness(20, 14),

@@ -37,17 +37,17 @@ public class ChartEntries
 
             if (type == "best")
             {
-                entries[i] = MakeEntry(label, data[i].Weight, " kg");
+                entries[i] = MakeEntry(label, data[i].Weight, "");
             }
             else
             {
-                entries[i] = MakeEntry(label, data[i].OneRM, " kg");
+                entries[i] = MakeEntry(label, data[i].OneRM, "");
             }
         }
         return entries;
     }
 
-    public static ChartEntry[] ByWeek(int numOfWeeks, List<WorkoutRepository> workouts, Func<WorkoutRepository, int> getValue)
+    public static ChartEntry[] ByWeek(int numOfWeeks, List<WorkoutRepository> workouts, Func<WorkoutRepository, int> getValue, string ender)
     {
         long secondsInWeek = 604800;
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -79,7 +79,7 @@ public class ChartEntries
                 label = "week " + weeksAgo;
             }
 
-            entries[i] = MakeEntry(label, totals[i], " kg");
+            entries[i] = MakeEntry(label, totals[i], ender);
         }
 
         return entries;

@@ -4,21 +4,6 @@ namespace MAUI_GymApp;
 
 public class GeneralControls
 {
-    public static List<string> GetRestList()
-    {
-        List<string> restList = new List<string>();
-        
-        using Stream stream = FileSystem.OpenAppPackageFileAsync("RestList.txt").GetAwaiter().GetResult();
-        using StreamReader reader = new StreamReader(stream);
-        string? line = reader.ReadLine();
-        while (line != null)
-        {
-            restList.Add(line);
-            line = reader.ReadLine();
-        }
-        return restList;
-    }
-
     public static IDispatcherTimer StartTimer(Stopwatch stopwatch, Label timerLabel, IDispatcher dispatcher)
     {
         stopwatch.Start();

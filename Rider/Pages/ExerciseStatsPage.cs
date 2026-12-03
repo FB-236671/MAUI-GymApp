@@ -8,6 +8,7 @@ public class ExerciseStatsPage : ContentPage
     VerticalStackLayout _layout;
     public ExerciseStatsPage(UserRepository user, ExerciseRepository exercise)
     {
+        Background = Colors.White;
         _layout = new VerticalStackLayout()
         {
             Padding = new Thickness(16, 16, 16, 0),

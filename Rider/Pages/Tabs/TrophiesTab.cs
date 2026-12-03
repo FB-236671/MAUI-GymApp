@@ -82,7 +82,7 @@ public class TrophiesTab : ContentView
 
     private View BuildTrophyCard(RecordRepository? record, string trophySource)
     {
-        Button infoButton = UIElements.MakeButton("⋮", Colors.Black, Colors.White, Colors.Black, 2, 6, 20, new Thickness(8));
+        Button infoButton = UIElements.MakeButton("⋮", Colors.Black, Colors.White, Colors.White, 2, 6, 20, new Thickness(8));
 
         Grid inner = MakeRowGrid();
         

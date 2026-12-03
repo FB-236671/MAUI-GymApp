@@ -17,6 +17,7 @@ public class Tables
             "muscle (muscleId integer PRIMARY KEY AUTOINCREMENT, name text UNIQUE, categoryId integer)",
             "equipment (equipmentId integer PRIMARY KEY AUTOINCREMENT, name text UNIQUE, multiplier double)",
             "trophy (exerciseId integer PRIMARY KEY REFERENCES exercise(exerciseId), platinum integer, gold integer, silver integer, bronze integer)",
+            "rest (restId integer PRIMARY KEY AUTOINCREMENT, name text UNIQUE, seconds integer)",
 
             "user (userId integer PRIMARY KEY AUTOINCREMENT, name text, age integer, weight integer, sex text)",
             "record (userId integer, exerciseId integer, bestWeight real, oneRM integer, PRIMARY KEY (userId, exerciseId))",
@@ -45,5 +46,6 @@ public class Tables
         GeneralQueries.PrePopulator("MuscleList.txt", "INSERT OR IGNORE INTO muscle (name, categoryId) VALUES (@name, @categoryId)", new [] { "@name", "@categoryId" });
         GeneralQueries.PrePopulator("ExerciseList.txt", "INSERT OR IGNORE INTO exercise (name, muscleId) VALUES (@name, @muscleId)", new []{ "@name", "@muscleId" });
         GeneralQueries.PrePopulator("TrophyList.txt", "INSERT OR IGNORE INTO trophy (exerciseId, platinum, gold, silver, bronze) VALUES (@exerciseId, @platinum, @gold, @silver, @bronze)", new [] { "@exerciseId", "@platinum", "@gold", "@silver", "@bronze" });
+        GeneralQueries.PrePopulator("RestList.txt", "INSERT OR IGNORE INTO rest (name, seconds) VALUES (@name, @seconds)", new[] { "@name", "@seconds " });
     }
 }
